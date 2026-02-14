@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Ponnu 💖</title>
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+}
+
+h1 {
+    color: white;
+    margin-top: 150px;
+    font-size: 40px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    position: absolute;
+    transition: 0.3s;
+}
+
+#yes1 { background: #ff4d6d; color: white; left: 40%; top: 60%; }
+#yes2 { background: #ff85a2; color: white; left: 55%; top: 60%; }
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    color: white;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<h1>Ponnu, will u be my Valentine? 💕</h1>
+
+<button id="yes1" onclick="love()">Yes 💖</button>
+<button id="yes2" onclick="love()">Yes 😍</button>
+
+<audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<script>
+function love() {
+    document.body.innerHTML = "<h1 style='margin-top:200px;color:white;font-size:50px;'>YAYYY 😍❤️ I LOVE YOU PONNU 💍💕</h1>";
+}
+
+// Floating hearts
+setInterval(function(){
+    var heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => { heart.remove(); }, 5000);
+}, 300);
+</script>
+
+</body>
+</html>
